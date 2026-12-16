@@ -50,6 +50,7 @@ lazy val microservice = (project in file("."))
     ),
     libraryDependencies ++= AppDependencies(),
     excludeDependencies += ExclusionRule("org.lz4", "lz4-java"),
+    excludeDependencies += ExclusionRule("com.rabbitmq", "amqp-client"),
     retrieveManaged := true,
     // concatenate js
     Concat.groups := Seq(
@@ -86,3 +87,4 @@ lazy val it = project
   .enablePlugins(play.sbt.PlayScala)
   .dependsOn(microservice % "test->test")
   .settings(DefaultBuildSettings.itSettings())
+  .settings(excludeDependencies += ExclusionRule("com.rabbitmq", "amqp-client"))
